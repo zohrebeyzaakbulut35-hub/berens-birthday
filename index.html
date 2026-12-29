@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>For Beren ♡</title>
-
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
 
 <style>
 :root {
@@ -13,580 +12,196 @@
   --green:#87977b;
   --darkgreen:#394b3c;
   --purple:#a99ac7;
-  --darkpurple:#62547c;
   --ink:#393b35;
   --paper:#fffdf6;
 }
-
-* { box-sizing:border-box; }
-
-body {
-  margin:0;
-  background:var(--cream);
-  color:var(--ink);
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--cream);color:var(--ink);
   font-family:'DM Mono',monospace;
   background-image:radial-gradient(#b7ad98 .6px,transparent .6px);
   background-size:13px 13px;
 }
-
-button { font-family:inherit; cursor:pointer; }
-
-#intro {
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:25px;
+button{font-family:inherit;cursor:pointer}
+#intro{
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;padding:25px;
 }
-
-.intro-card {
-  max-width:600px;
-  width:100%;
-  padding:55px 25px;
-  text-align:center;
-  background:var(--paper);
-  border:1px solid #d9d0bd;
-  box-shadow:9px 9px 0 #c8c0ad;
-  transform:rotate(-1deg);
+.small-note{font-size:11px;letter-spacing:3px;color:var(--green)}
+h1,h2,h3{font-family:'Playfair Display',serif}
+#intro h1{font-size:clamp(36px,8vw,76px);max-width:850px;line-height:1.15}
+.script{font-family:'Caveat',cursive;color:#62547c;font-size:30px}
+.main-button{
+  border:0;background:var(--darkgreen);color:white;
+  padding:14px 25px;border-radius:3px;margin-top:20px;
 }
-
-.intro-card:before {
-  content:"♡ A VERY IMPORTANT WEBSITE ♡";
-  display:block;
-  color:var(--green);
-  font-size:10px;
-  letter-spacing:2px;
-  margin-bottom:30px;
+.main-button:hover{background:#62547c}
+nav{
+  position:sticky;top:0;z-index:10;background:var(--paper);
+  border-bottom:1px solid #ddd5c5;display:flex;
+  justify-content:center;flex-wrap:wrap;gap:8px;padding:13px;
 }
-
-.intro-card h1 {
-  font-family:'Playfair Display',serif;
-  font-size:clamp(35px,8vw,62px);
-  line-height:1.15;
-  color:var(--darkgreen);
-  margin:0 0 18px;
+nav a{color:var(--darkgreen);text-decoration:none;font-size:11px;padding:7px}
+section{max-width:900px;margin:auto;padding:75px 22px}
+.section-label{color:var(--green);font-size:11px;letter-spacing:3px}
+h2{font-size:clamp(32px,6vw,48px);margin:12px 0 25px}
+.paper{
+  background:var(--paper);padding:30px;border:1px solid #e4ddce;
+  box-shadow:5px 5px 0 #e7dfd0;line-height:1.9;white-space:pre-line;
 }
-
-.intro-card p {
-  font-size:11px;
-  color:#777;
-  margin-bottom:35px;
+.photo-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;
 }
-
-.main-btn {
-  background:var(--darkgreen);
-  color:white;
-  border:0;
-  padding:15px 25px;
-  font-size:11px;
-  letter-spacing:1px;
+.photo-card{background:var(--paper);padding:12px;box-shadow:3px 4px 12px #0002}
+.photo-slot{
+  width:100%;height:230px;background:#e8e3d7;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
 }
-
-.main-btn:hover {
-  background:var(--darkpurple);
-  transform:translateY(-3px);
+.photo-slot img{width:100%;height:100%;object-fit:cover}
+.photo-caption{font-family:'Caveat',cursive;font-size:24px;text-align:center;padding:10px}
+.center{text-align:center}
+#puzzle{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:4px;
+  max-width:390px;margin:25px auto;
 }
-
-#site { display:none; }
-
-header {
-  text-align:center;
-  padding:35px 15px 20px;
+.piece{
+  aspect-ratio:1;background-image:url('puzzle.jpeg');
+  background-size:300% 300%;border:2px solid var(--paper);cursor:pointer;
 }
-
-header .tiny {
-  color:var(--green);
-  font-size:10px;
-  letter-spacing:3px;
+.piece.selected{outline:4px solid var(--purple)}
+#puzzle-message{font-family:'Caveat',cursive;font-size:30px;color:#62547c;min-height:40px}
+.letter{font-family:'Caveat',cursive;font-size:25px;line-height:1.7;white-space:pre-wrap}
+.music-button{
+  position:fixed;right:18px;bottom:18px;z-index:20;
+  background:var(--darkgreen);color:white;border:0;
+  border-radius:50px;padding:13px 17px;
 }
-
-header h1 {
-  font-family:'Playfair Display',serif;
-  font-size:clamp(40px,8vw,65px);
-  color:var(--darkgreen);
-  margin:12px 0;
-}
-
-header p {
-  font-family:'Caveat',cursive;
-  font-size:23px;
-  color:var(--darkpurple);
-}
-
-nav {
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:center;
-  gap:8px;
-  padding:10px 15px 25px;
-}
-
-nav button {
-  border:1px solid #b9b09f;
-  background:var(--paper);
-  color:var(--darkgreen);
-  padding:10px 13px;
-  font-size:10px;
-}
-
-nav button:hover {
-  background:var(--green);
-  color:white;
-}
-
-.page {
-  display:none;
-  max-width:850px;
-  margin:0 auto;
-  padding:15px 20px 60px;
-  animation:appear .35s ease;
-}
-
-.page.active { display:block; }
-
-@keyframes appear {
-  from { opacity:0; transform:translateY(10px); }
-  to { opacity:1; transform:translateY(0); }
-}
-
-.paper {
-  background:var(--paper);
-  padding:clamp(22px,5vw,45px);
-  border:1px solid #ded5c4;
-  box-shadow:5px 5px 0 #d8d0bf;
-  margin-bottom:25px;
-}
-
-.section-label {
-  font-size:10px;
-  letter-spacing:3px;
-  color:var(--green);
-}
-
-h2 {
-  font-family:'Playfair Display',serif;
-  font-size:clamp(30px,6vw,43px);
-  color:var(--darkgreen);
-  margin:12px 0 20px;
-}
-
-.story-text {
-  font-size:12px;
-  line-height:2.2;
-  color:#55564f;
-}
-
-.handwriting {
-  font-family:'Caveat',cursive;
-  font-size:28px;
-  color:var(--darkpurple);
-}
-
-.sticker {
-  display:inline-block;
-  background:#e6e0f0;
-  color:var(--darkpurple);
-  padding:8px 13px;
-  transform:rotate(-3deg);
-  font-size:11px;
-  margin:8px 4px;
-}
-
-.park-card {
-  background:#e6ebdf;
-  padding:30px;
-  border:1px dashed var(--green);
-  text-align:center;
-}
-
-.park-card img {
-  width:100%;
-  max-height:430px;
-  object-fit:cover;
-  display:block;
-  margin:20px auto 0;
-}
-
-.park-card .park-icon { font-size:45px; }
-
-.photo-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-  gap:22px;
-  margin-top:25px;
-}
-
-.photo {
-  background:white;
-  padding:10px 10px 30px;
-  box-shadow:2px 4px 10px #00000018;
-  transform:rotate(-2deg);
-}
-
-.photo:nth-child(even) { transform:rotate(2deg); }
-
-.photo img {
-  width:100%;
-  aspect-ratio:1/1;
-  object-fit:cover;
-  display:block;
-  background:#e7e1d5;
-}
-
-.photo p {
-  font-family:'Caveat',cursive;
-  font-size:20px;
-  text-align:center;
-  margin:8px 0 0;
-}
-
-.puzzle-wrap { text-align:center; }
-
-#puzzle {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  width:min(100%,390px);
-  aspect-ratio:1;
-  margin:25px auto;
-  gap:4px;
-  background:#d9d1c1;
-  padding:4px;
-}
-
-.piece {
-  border:2px solid white;
-  background-image:url('puzzle.jpeg');
-  background-size:300% 300%;
-  cursor:pointer;
-  min-width:0;
-  min-height:0;
-  transition:.15s;
-}
-
-.piece.selected {
-  outline:4px solid var(--purple);
-  outline-offset:-4px;
-  filter:brightness(.8);
-}
-
-#puzzle-message {
-  display:none;
-  background:#e8e3f0;
-  color:var(--darkpurple);
-  padding:20px;
-  font-family:'Caveat',cursive;
-  font-size:30px;
-  margin:20px auto;
-  max-width:400px;
-}
-
-.letter {
-  min-height:260px;
-  border:1px dashed #b7ad98;
-  padding:25px;
-  background:#fbf8ee;
-  line-height:2;
-  white-space:pre-wrap;
-  font-family:'Caveat',cursive;
-  font-size:23px;
-  color:var(--darkpurple);
-}
-
-.birthday {
-  text-align:center;
-  background:#e9e4f0;
-  padding:45px 20px;
-}
-
-.birthday h2 { color:var(--darkpurple); }
-
-.birthday .big-heart {
-  font-size:55px;
-  margin:15px;
-}
-
-footer {
-  text-align:center;
-  color:#888;
-  font-size:10px;
-  padding:25px;
-}
-
-.music-control {
-  position:fixed;
-  bottom:15px;
-  right:15px;
-  z-index:10;
-  border:1px solid #aaa;
-  background:var(--paper);
-  color:var(--darkgreen);
-  padding:12px 15px;
-  font-size:10px;
-  box-shadow:3px 3px 0 #c8c0ad;
-}
-
-@media(max-width:500px) {
-  nav button { font-size:9px; padding:9px; }
-  .paper { padding:22px; }
+footer{text-align:center;padding:35px;color:var(--green);font-size:11px}
+@media(max-width:600px){
+  section{padding:55px 18px}
+  .paper{padding:20px}
+  nav{gap:2px}
 }
 </style>
 </head>
 
 <body>
 
+<div id="intro">
+  <div class="small-note">A LITTLE WEBSITE FOR SOMEONE SPECIAL</div>
+  <h1>YOU ARE NOT SIXTEEN ANYMORE LOSER.</h1>
+  <div class="script">happy birthday, Beren ♡</div>
+  <button class="main-button" onclick="document.getElementById('story').scrollIntoView()">ENTER OUR LITTLE WORLD →</button>
+</div>
+
+<nav>
+  <a href="#story">OUR STORY</a>
+  <a href="#park">OUR PARK</a>
+  <a href="#memories">MEMORIES</a>
+  <a href="#game">PUZZLE</a>
+  <a href="#letter">A LETTER</a>
+</nav>
+
+<section id="story">
+  <div class="section-label">01 — HOW IT STARTED</div>
+  <h2>Four years of us.</h2>
+  <div class="paper">Four years. So many stories, so many random moments, so many questionable decisions.
+
+We've survived bad boyfriend choices, complicated days, ridiculous conversations and things that probably wouldn't make sense to anyone else.
+
+And somehow, through all of it, we've still had each other.
+
+<p class="script">Some people just become part of your story.</p></div>
+</section>
+
+<section id="park">
+  <div class="section-label">02 — OUR PLACE</div>
+  <h2>Meet me at the park.</h2>
+  <div class="photo-card">
+    <div class="photo-slot"><img src="park.jpeg" alt="Our park"></div>
+    <div class="photo-caption">a place full of memories ♡</div>
+  </div>
+</section>
+
+<section id="memories">
+  <div class="section-label">03 — LITTLE MOMENTS</div>
+  <h2>Camera roll treasures.</h2>
+  <div class="photo-grid">
+    <div class="photo-card">
+      <div class="photo-slot"><img src="memory1.jpeg" alt="A memory"></div>
+      <div class="photo-caption">remember this?</div>
+    </div>
+    <div class="photo-card">
+      <div class="photo-slot"><img src="memory2.jpeg" alt="Another memory"></div>
+      <div class="photo-caption">us being us.</div>
+    </div>
+  </div>
+</section>
+
+<section id="game">
+  <div class="section-label">04 — A LITTLE CHALLENGE</div>
+  <h2 class="center">Put us back together.</h2>
+  <p class="center">İki parçaya sırayla tıklayarak yerlerini değiştir.</p>
+  <div id="puzzle"></div>
+  <div class="center">
+    <button class="main-button" onclick="shufflePuzzle()">SHUFFLE AGAIN</button>
+    <p id="puzzle-message"></p>
+  </div>
+</section>
+
+
+<section id="letter">
+  <div class="section-label">05 — SOMETHING FOR YOU</div>
+  <h2>A letter to my favourite idiot.</h2>
+  <div class="paper letter">Dear Beren,
+
+Four years. Can you believe that?
+
+We've been through so much together. The stupid decisions, the endless drama, the boys who were definitely not worth our time, the laughs, the arguments and all those little moments that somehow became memories I'll always keep.
+
+I'm glad I got to experience all of this with you. Even our ordinary days became something special. And whenever I think about our park, I know there are memories I'll never forget.
+
+I don't know what the next years will bring, but I hope we keep making ridiculous memories, laughing at things nobody else understands and being there for each other.
+
+Thank you for being you. And please, for the love of God, start making better decisions.
+
+Happy birthday, idiot. I love you. ♡</div>
+</section>
+
+<section class="center">
+  <div class="section-label">06 — THE IMPORTANT PART</div>
+  <h2>Happy birthday, Beren!</h2>
+  <div class="script">I hope this year is kind to you.</div>
+  <p>Here's to more memories, more laughs and more us.</p>
+  <div class="script">with love, ♡</div>
+</section>
+
+<footer>MADE WITH LOVE · FOR BEREN ♡</footer>
+
 <audio id="music" loop>
   <source src="music.mp3" type="audio/mpeg">
 </audio>
 
-<section id="intro">
-  <div class="intro-card">
-    <h1>YOU ARE NOT SIXTEEN ANYMORE LOSER.</h1>
-    <p>four years of questionable decisions and unforgettable memories.</p>
-    <button class="main-btn" onclick="enterSite()">OPEN YOUR PRESENT ♡</button>
-  </div>
-</section>
-
-<div id="site">
-
-<header>
-  <div class="tiny">A LITTLE WEBSITE MADE WITH LOVE</div>
-  <h1>Happy Birthday, Beren ♡</h1>
-  <p>four years, countless memories, one idiot.</p>
-</header>
-
-<nav>
-  <button onclick="showPage('home')">HOME</button>
-  <button onclick="showPage('story')">OUR STORY</button>
-  <button onclick="showPage('park')">OUR PARK</button>
-  <button onclick="showPage('photos')">MEMORIES</button>
-  <button onclick="showPage('puzzle-page')">PUZZLE</button>
-  <button onclick="showPage('letter')">A LETTER</button>
-  <button onclick="showPage('birthday')">YOUR DAY</button>
-</nav>
-
-<main>
-
-<section id="home" class="page active">
-  <div class="paper">
-    <div class="section-label">WELCOME TO YOUR LITTLE CORNER</div>
-    <h2>It's all about you today.</h2>
-    <p class="story-text">
-      This little website is a collection of memories, silly moments,
-      and everything that makes our friendship ours.
-      Four years of us, all in one place.
-    </p>
-    <p class="handwriting">Made especially for you. ♡</p>
-    <span class="sticker">best idiots forever</span>
-    <span class="sticker">since day one</span>
-  </div>
-</section>
-
-<section id="story" class="page">
-  <div class="paper">
-    <div class="section-label">CHAPTER ONE — THE TWO OF US</div>
-    <h2>Our Story</h2>
-    <p class="story-text">
-      We had years full of terrible choices in boys, endless drama,
-      and moments that somehow became our favourite memories.
-      <br><br>
-      Somehow, everything came and went. The chaos, the drama,
-      the questionable decisions...
-      <br><br>
-      But we're still here. Four years later, through all the mess,
-      we're still us.
-      <br><br>
-      We even have our own park, our little place in this world
-      where so many memories live.
-      <br><br>
-      And honestly? I wouldn't trade our ridiculous friendship
-      for anything.
-      <br><br>
-      Here's to us, you idiot. ♡
-    </p>
-    <p class="handwriting">Four years and counting...</p>
-  </div>
-</section>
-
-<section id="park" class="page">
-  <div class="paper">
-    <div class="section-label">CHAPTER TWO — OUR PLACE</div>
-    <h2>Our Park</h2>
-    <div class="park-card">
-      <div class="park-icon">🌳</div>
-      <p class="handwriting">Not just a park. Our park.</p>
-      <p class="story-text">
-        Some places are special because of the people
-        you share them with. This is one of those places.
-        <br><br>
-        A little corner of the world that will always remind
-        me of us.
-      </p>
-      <img src="park.jpeg" alt="Our park">
-    </div>
-    <p class="handwriting" style="text-align:center">
-      our own little universe ♡
-    </p>
-  </div>
-</section>
-
-<section id="photos" class="page">
-  <div class="paper">
-    <div class="section-label">CHAPTER THREE — LITTLE MOMENTS</div>
-    <h2>Memory Lane</h2>
-    <p class="story-text">A few little pieces of our four years together.</p>
-    <div class="photo-grid">
-      <div class="photo">
-        <img src="memory1.jpeg" alt="A memory of us">
-        <p>one of my favourites ♡</p>
-      </div>
-      <div class="photo">
-        <img src="park.jpeg" alt="Our park">
-        <p>our place</p>
-      </div>
-      <div class="photo">
-        <img src="memory2.jpeg" alt="Another memory">
-        <p>us being us</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="puzzle-page" class="page">
-  <div class="paper puzzle-wrap">
-    <div class="section-label">A LITTLE CHALLENGE</div>
-    <h2>Put us back together.</h2>
-    <p class="story-text">
-      Click on two pieces to swap them.
-      Put the picture back together!
-    </p>
-
-    <div id="puzzle"></div>
-
-    <div id="puzzle-message">
-      at least yours is not shrimp
-    </div>
-
-    <button class="main-btn" onclick="shufflePuzzle()">SHUFFLE AGAIN</button>
-  </div>
-</section>
-
-<section id="letter" class="page">
-  <div class="paper">
-    <div class="section-label">CHAPTER FOUR — SOMETHING FOR YOU</div>
-    <h2>To my favourite idiot.</h2>
-    <div class="letter">Dear Beren,
-
-Four years of memories, laughter, chaos and stupid decisions.
-
-I'm so glad I met you. Thank you for every laugh, every conversation and every memory we've made together.
-
-I hope we stay just as ridiculous for many more years.
-
-Happy birthday, loser.
-I'm lucky to have you.
-
-♡</div>
-  </div>
-</section>
-
-<section id="birthday" class="page">
-  <div class="paper birthday">
-    <div class="section-label">JANUARY 4TH</div>
-    <div class="big-heart">♡</div>
-    <h2>Happy Birthday, idiot!</h2>
-    <p class="story-text">
-      I hope this new chapter brings you beautiful memories,
-      unexpected happiness, and everything you deserve.
-      <br><br>
-      Thank you for being part of my life for four whole years.
-      Here's to many more memories together.
-    </p>
-    <p class="handwriting">Love you, loser. ♡</p>
-    <div class="big-heart">💜</div>
-  </div>
-</section>
-
-</main>
-
-<footer>MADE WITH LOVE & A LITTLE BIT OF CHAOS ♡</footer>
-</div>
-
-<button class="music-control" id="musicBtn" onclick="toggleMusic()" style="display:none">
+<button class="music-button" onclick="toggleMusic()" id="musicButton">
   ♫ PLAY MUSIC
 </button>
 
 <script>
-const music = document.getElementById('music');
-const musicBtn = document.getElementById('musicBtn');
-
-function enterSite() {
-  document.getElementById('intro').style.display = 'none';
-  document.getElementById('site').style.display = 'block';
-  musicBtn.style.display = 'block';
-
-  music.play().then(() => {
-    musicBtn.textContent = '♫ PAUSE MUSIC';
-  }).catch(() => {
-    musicBtn.textContent = '♫ PLAY MUSIC';
-  });
-}
-
-function toggleMusic() {
-  if (music.paused) {
-    music.play().then(() => {
-      musicBtn.textContent = '♫ PAUSE MUSIC';
-    }).catch(() => {
-      musicBtn.textContent = '♫ PLAY MUSIC';
-    });
-  } else {
-    music.pause();
-    musicBtn.textContent = '♫ PLAY MUSIC';
-  }
-}
-
-function showPage(id) {
-  document.querySelectorAll('.page').forEach(page => {
-    page.classList.remove('active');
-  });
-  document.getElementById(id).classList.add('active');
-  window.scrollTo({ top:0, behavior:'smooth' });
-}
-
-// ESKİ PUZZLE SİSTEMİ
 const puzzle = document.getElementById('puzzle');
 const message = document.getElementById('puzzle-message');
-
-let pieces = [];
+let order = [];
 let selected = null;
 
-function shufflePuzzle() {
-  pieces = [0,1,2,3,4,5,6,7,8];
-
-  do {
-    for (let i = pieces.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [pieces[i], pieces[j]] = [pieces[j], pieces[i]];
-    }
-  } while (pieces.every((value, index) => value === index));
-
-  selected = null;
-  message.style.display = 'none';
-  drawPuzzle();
-}
-
-function drawPuzzle() {
+function createPuzzle() {
   puzzle.innerHTML = '';
 
-  pieces.forEach((piece, index) => {
-    const tile = document.createElement('button');
+  order.forEach((piece, index) => {
+    const tile = document.createElement('div');
     tile.className = 'piece';
-    tile.setAttribute('aria-label', 'Puzzle piece ' + (index + 1));
-
-    const row = Math.floor(piece / 3);
-    const col = piece % 3;
 
     tile.style.backgroundPosition =
-      (col * 50) + '% ' + (row * 50) + '%';
+      `${(piece % 3) * 50}% ${Math.floor(piece / 3) * 50}%`;
 
     if (selected === index) {
       tile.classList.add('selected');
@@ -595,32 +210,53 @@ function drawPuzzle() {
     tile.addEventListener('click', () => selectPiece(index));
     puzzle.appendChild(tile);
   });
+
+  message.textContent = order.every((v, i) => v === i)
+    ? 'at least yours is not shrimp'
+    : '';
 }
 
 function selectPiece(index) {
   if (selected === null) {
     selected = index;
-    drawPuzzle();
-    return;
-  }
-
-  if (selected === index) {
+  } else {
+    [order[selected], order[index]] =
+      [order[index], order[selected]];
     selected = null;
-    drawPuzzle();
-    return;
   }
 
-  [pieces[selected], pieces[index]] = [pieces[index], pieces[selected]];
+  createPuzzle();
+}
+
+function shufflePuzzle() {
+  order = [0,1,2,3,4,5,6,7,8];
+
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+
   selected = null;
-  drawPuzzle();
-
-  if (pieces.every((value, i) => value === i)) {
-    message.style.display = 'block';
-  }
+  createPuzzle();
 }
 
 shufflePuzzle();
-</script>
 
+const music = document.getElementById('music');
+const musicButton = document.getElementById('musicButton');
+
+function toggleMusic() {
+  if (music.paused) {
+    music.play().then(() => {
+      musicButton.textContent = '♫ PAUSE MUSIC';
+    }).catch(() => {
+      musicButton.textContent = '♫ TRY AGAIN';
+    });
+  } else {
+    music.pause();
+    musicButton.textContent = '♫ PLAY MUSIC';
+  }
+}
+</script>
 </body>
 </html>
